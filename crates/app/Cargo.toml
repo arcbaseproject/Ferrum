@@ -1,0 +1,9 @@
+[package]
+name = "ferrum"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+ferrum-core.workspace = true
+gpui.workspace = true

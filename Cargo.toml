@@ -1,0 +1,21 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[workspace.dependencies]
+ferrum-core = { path = "crates/core" }
+gpui = "=0.2.2"
+sysinfo = { version = "=0.39.0", default-features = false, features = ["system", "component", "network", "disk"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"  # held at 0.2.177 in Cargo.lock: gpui 0.2.2 -> xattr 0.2.3 breaks on libc >= 0.2.191
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
